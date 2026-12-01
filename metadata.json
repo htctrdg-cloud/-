@@ -1,0 +1,6 @@
+{
+  "name": "فني اليمن - Fanni Yemen",
+  "description": "تطبيق فني اليمن لضبط الدش، حساب الزوايا الفلكية لمدن اليمن، ترددات 2026، تشخيص الأعطال، وربط الرسيفر بالهاتف بدون قطعة جديدة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
