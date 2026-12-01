@@ -40,7 +40,6 @@ import {
 import {
   activateWithCode,
   ADMIN_PHONE,
-  FEE_YEMENI_RIAL,
   generateActivationCode,
   getLicenseStatus,
   getOrCreateDeviceId,
@@ -97,6 +96,8 @@ export default function App() {
   const [adminTargetPhone, setAdminTargetPhone] = useState('');
   const [adminBatch, setAdminBatch] = useState(1);
   const [adminGeneratedCode, setAdminGeneratedCode] = useState('');
+  const dishTapCountRef = useRef(0);
+  const dishTapResetRef = useRef<number | null>(null);
 
   // Dish calculator state
   const [city, setCity] = useState<YemenCity>(() => {
@@ -269,6 +270,26 @@ export default function App() {
     }
   };
 
+  const handleDishIconTap = (closeAccountModal = false) => {
+    if (dishTapResetRef.current !== null) {
+      window.clearTimeout(dishTapResetRef.current);
+    }
+    dishTapCountRef.current += 1;
+    if (dishTapCountRef.current >= 5) {
+      dishTapCountRef.current = 0;
+      dishTapResetRef.current = null;
+      if (closeAccountModal) {
+        setShowAccountModal(false);
+      }
+      setShowAdminAuth(true);
+      return;
+    }
+    dishTapResetRef.current = window.setTimeout(() => {
+      dishTapCountRef.current = 0;
+      dishTapResetRef.current = null;
+    }, 2500);
+  };
+
   const handleConnectReceiver = () => {
     if (timerRef.current !== null) {
       window.clearInterval(timerRef.current);
@@ -433,25 +454,62 @@ export default function App() {
       {/* Stage 3: Tech Registration */}
       {stage === 'register' && (
         <main className="min-h-screen max-w-xl mx-auto px-4 py-8">
-          <div className="flex items-center justify-between mb-6">
-            <h1 className="text-xl font-bold text-slate-900">تسجيل الفني</h1>
+          <div className="flex flex-col items-center text-center mb-6">
             <button
               type="button"
-              onClick={() => setShowAdminAuth(true)}
-              className="min-h-[44px] px-3 text-sm font-medium text-teal-800 hover:underline flex items-center gap-1.5 whitespace-nowrap"
+              onClick={() => handleDishIconTap()}
+              aria-label="أيقونة صحن ديجيتال"
+              className="w-20 h-20 rounded-full bg-teal-50 border border-teal-200 flex items-center justify-center mb-3 select-none active:scale-95 transition-transform"
             >
-              <ShieldCheck className="w-4 h-4" />
-              دخول المطور
+              <svg
+                viewBox="0 0 64 64"
+                className="w-12 h-12 text-teal-700"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M14 22C14 35.2548 24.7452 46 38 46C42.5 46 46.7 44.75 50.3 42.58L21.42 13.7C16.75 16.58 14 19.05 14 22Z"
+                  fill="currentColor"
+                  fillOpacity="0.14"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M35 30L46 19"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                />
+                <circle cx="48" cy="17" r="3" fill="#D97706" />
+                <path
+                  d="M44 10C48.5 10.5 52.5 14.5 53 19"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M46 5.5C52.5 6.5 57.5 11.5 58.5 18"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeOpacity="0.55"
+                />
+                <path
+                  d="M28 45L22 55H40L34 45"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
             </button>
+            <h1 className="text-xl font-bold text-slate-900">تسجيل الفني</h1>
           </div>
 
           <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-5">
             <div className="bg-teal-50 border border-teal-200 rounded-xl p-4 text-center">
               <p className="text-base font-bold text-teal-900">تجربة مجانية لمدة 15 يوم</p>
-              <p className="text-sm text-teal-800 mt-1">
-                الرسوم بعد انتهاء التجربة: {FEE_YEMENI_RIAL.toLocaleString('en-US')} ريال كل ستة أشهر
-                · للتفعيل: <span className="font-mono font-bold">{ADMIN_PHONE}</span>
-              </p>
             </div>
 
             <div>
@@ -499,7 +557,7 @@ export default function App() {
               className="text-sm font-medium text-teal-700 hover:underline flex items-center gap-1.5"
             >
               <KeyRound className="w-4 h-4" />
-              {showRegCodeField ? 'إخفاء خانة كود التفعيل' : 'لدي كود تفعيل جاهز (6 أشهر)'}
+              {showRegCodeField ? 'إخفاء خانة كود التفعيل' : 'لدي كود تفعيل جاهز'}
             </button>
 
             {showRegCodeField && (
@@ -531,16 +589,16 @@ export default function App() {
       {/* Stage 4: Locked / Renewal */}
       {stage === 'locked' && (
         <main className="min-h-screen max-w-xl mx-auto px-4 py-8">
-          <div className="flex items-center justify-between mb-6">
-            <h1 className="text-xl font-bold text-slate-900">تفعيل الاشتراك</h1>
+          <div className="flex flex-col items-center text-center mb-6">
             <button
               type="button"
-              onClick={() => setShowAdminAuth(true)}
-              className="min-h-[44px] px-3 text-sm font-medium text-teal-800 hover:underline flex items-center gap-1.5"
+              onClick={() => handleDishIconTap()}
+              aria-label="أيقونة صحن ديجيتال"
+              className="w-16 h-16 rounded-full bg-teal-50 border border-teal-200 flex items-center justify-center mb-2.5 select-none active:scale-95 transition-transform"
             >
-              <ShieldCheck className="w-4 h-4" />
-              دخول المطور
+              <SatelliteDish className="w-8 h-8 text-teal-700" />
             </button>
+            <h1 className="text-xl font-bold text-slate-900">تفعيل الاشتراك</h1>
           </div>
 
           <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-5">
@@ -1231,7 +1289,17 @@ export default function App() {
         <div className="fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-md w-full p-5 space-y-4 border border-slate-200">
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-bold text-slate-900">حساب الفني والاشتراك</h3>
+              <div className="flex items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => handleDishIconTap(true)}
+                  aria-label="أيقونة صحن ديجيتال"
+                  className="w-10 h-10 rounded-full bg-teal-50 border border-teal-200 flex items-center justify-center select-none active:scale-95 transition-transform"
+                >
+                  <SatelliteDish className="w-5 h-5 text-teal-700" />
+                </button>
+                <h3 className="text-base font-bold text-slate-900">حساب الفني والاشتراك</h3>
+              </div>
               <button
                 type="button"
                 onClick={() => setShowAccountModal(false)}
@@ -1279,18 +1347,6 @@ export default function App() {
                 تفعيل اشتراك 6 أشهر
               </button>
             </div>
-
-            <button
-              type="button"
-              onClick={() => {
-                setShowAccountModal(false);
-                setShowAdminAuth(true);
-              }}
-              className="w-full min-h-[44px] rounded-xl border border-slate-300 text-slate-700 text-sm font-medium flex items-center justify-center gap-1.5"
-            >
-              <ShieldCheck className="w-4 h-4" />
-              دخول المطور الأدمن لتوليد الأكواد
-            </button>
           </div>
         </div>
       )}
