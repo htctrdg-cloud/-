@@ -18,6 +18,8 @@ import {
   Wrench,
 } from 'lucide-react';
 import { DishCompass } from './components/DishCompass';
+import { OfflineIndicator } from './components/OfflineIndicator';
+import { PWAInstallBanner } from './components/PWAInstallBanner';
 import {
   connectModeDetails,
   diagnoseFault,
@@ -375,6 +377,8 @@ export default function App() {
         </div>
       )}
 
+      <OfflineIndicator />
+
       {/* Stage 1: Splash */}
       {stage === 'splash' && (
         <main className="min-h-screen flex flex-col items-center justify-center bg-[#0B4F4A] text-white px-6 text-center">
@@ -507,6 +511,10 @@ export default function App() {
             <h1 className="text-xl font-bold text-slate-900">تسجيل الفني</h1>
           </div>
 
+          <div className="mb-4">
+            <PWAInstallBanner compact />
+          </div>
+
           <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-5">
             <div className="bg-teal-50 border border-teal-200 rounded-xl p-4 text-center">
               <p className="text-base font-bold text-teal-900">تجربة مجانية لمدة 15 يوم</p>
@@ -599,6 +607,10 @@ export default function App() {
               <SatelliteDish className="w-8 h-8 text-teal-700" />
             </button>
             <h1 className="text-xl font-bold text-slate-900">تفعيل الاشتراك</h1>
+          </div>
+
+          <div className="mb-4">
+            <PWAInstallBanner compact />
           </div>
 
           <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-5">
@@ -767,6 +779,8 @@ export default function App() {
 
           {/* Main Workspace */}
           <main className="flex-1 max-w-6xl w-full mx-auto px-4 md:px-6 py-6 space-y-6">
+            <PWAInstallBanner compact />
+
             {/* Tab 1: Dish Calculator */}
             {tab === 'calculator' && (
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -1347,6 +1361,8 @@ export default function App() {
                 تفعيل اشتراك 6 أشهر
               </button>
             </div>
+
+            <PWAInstallBanner compact />
           </div>
         </div>
       )}
