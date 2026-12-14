@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import {
+  BookOpen,
   Cable,
   Check,
   Compass,
@@ -20,6 +21,7 @@ import {
 import { DishCompass } from './components/DishCompass';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { PWAInstallBanner } from './components/PWAInstallBanner';
+import { UserGuideModal } from './components/UserGuideModal';
 import {
   connectModeDetails,
   diagnoseFault,
@@ -88,6 +90,7 @@ export default function App() {
 
   const [lockCode, setLockCode] = useState('');
   const [showAccountModal, setShowAccountModal] = useState(false);
+  const [showUserGuide, setShowUserGuide] = useState(false);
 
   const [showAdminAuth, setShowAdminAuth] = useState(false);
   const [adminPhoneInput, setAdminPhoneInput] = useState('');
@@ -397,7 +400,15 @@ export default function App() {
       {/* Stage 2: Intro (3 pages) */}
       {stage === 'intro' && (
         <main className="min-h-screen flex flex-col justify-between max-w-2xl mx-auto px-6 py-8">
-          <div className="flex justify-end">
+          <div className="flex items-center justify-between">
+            <button
+              type="button"
+              onClick={() => setShowUserGuide(true)}
+              className="min-h-[44px] px-3 text-sm font-semibold text-teal-700 hover:text-teal-800 flex items-center gap-1.5 whitespace-nowrap"
+            >
+              <BookOpen className="w-4 h-4" />
+              دليل المستخدم
+            </button>
             <button
               type="button"
               onClick={handleFinishIntro}
@@ -590,6 +601,15 @@ export default function App() {
             >
               بدء التجربة المجانية (15 يوم)
             </button>
+
+            <button
+              type="button"
+              onClick={() => setShowUserGuide(true)}
+              className="w-full min-h-[44px] border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 text-sm font-semibold rounded-xl flex items-center justify-center gap-2 transition-colors"
+            >
+              <BookOpen className="w-4 h-4 text-teal-700" />
+              دليل المستخدم (شرح متحرك)
+            </button>
           </div>
         </main>
       )}
@@ -780,6 +800,23 @@ export default function App() {
           {/* Main Workspace */}
           <main className="flex-1 max-w-6xl w-full mx-auto px-4 md:px-6 py-6 space-y-6">
             <PWAInstallBanner compact />
+
+            <div className="flex flex-wrap items-center justify-between gap-3 bg-white border border-slate-200 rounded-2xl px-4 py-3">
+              <div className="min-w-0">
+                <p className="text-sm font-bold text-slate-900">دليل الفني السريع</p>
+                <p className="text-xs text-slate-500">
+                  شرح تفاعلي متحرك لزوايا الصحن، طرق ربط الرسيفر أوفلاين، والفواتير
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowUserGuide(true)}
+                className="min-h-[44px] px-4 py-2 rounded-xl bg-teal-50 border border-teal-200 text-teal-900 hover:bg-teal-100 text-xs font-semibold flex items-center gap-2 whitespace-nowrap shrink-0 transition-colors"
+              >
+                <BookOpen className="w-4 h-4 text-teal-700" />
+                فتح دليل المستخدم
+              </button>
+            </div>
 
             {/* Tab 1: Dish Calculator */}
             {tab === 'calculator' && (
@@ -1362,6 +1399,18 @@ export default function App() {
               </button>
             </div>
 
+            <button
+              type="button"
+              onClick={() => {
+                setShowAccountModal(false);
+                setShowUserGuide(true);
+              }}
+              className="w-full min-h-[44px] rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-800 text-sm font-semibold flex items-center justify-center gap-2 transition-colors"
+            >
+              <BookOpen className="w-4 h-4 text-teal-700" />
+              دليل المستخدم (شرح متحرك)
+            </button>
+
             <PWAInstallBanner compact />
           </div>
         </div>
@@ -1648,6 +1697,8 @@ export default function App() {
           </div>
         </div>
       )}
+
+      <UserGuideModal isOpen={showUserGuide} onClose={() => setShowUserGuide(false)} />
     </div>
   );
 }
